@@ -1,0 +1,7 @@
+import React from 'react';
+import { AlertCircle, CheckCircle2, Clock3 } from 'lucide-react';
+export function PageHeading({eyebrow,title,description,action}) { return <div className="page-heading"><div><div className="eyebrow">{eyebrow}</div><h1>{title}</h1>{description&&<p>{description}</p>}</div>{action&&<div className="heading-action">{action}</div>}</div>; }
+export function Status({value}) { const cls=(value||'').toLowerCase().replaceAll(' ','-'); return <span className={`status status-${cls}`}>{value}</span>; }
+export function Metric({label,value,detail,icon:Icon,tone='blue'}) { return <div className="metric-card"><div className={`metric-icon ${tone}`}><Icon size={19}/></div><div className="metric-label">{label}</div><div className="metric-value">{value}</div><div className="metric-detail">{detail}</div></div>; }
+export function Notice({type='info',children}) { const Icon=type==='success'?CheckCircle2:type==='error'?AlertCircle:Clock3; return <div className={`notice notice-${type}`}><Icon size={17}/><span>{children}</span></div>; }
+export function Empty({title,detail}) { return <div className="empty-state"><div className="empty-icon"><AlertCircle/></div><strong>{title}</strong><p>{detail}</p></div>; }
